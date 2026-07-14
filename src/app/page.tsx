@@ -1,65 +1,80 @@
-import Image from "next/image";
+import ProductCard from '@/components/ProductCard';
+import Image from 'next/image';
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+    <main>
+      {/* Hero Section */}
+      <section id="inicio" className="hero">
+        <div className="hero-bg"></div>
+        <div className="container hero-content">
+          <div className="hero-text">
+            <h1>El arte de un <span>cabello perfecto</span></h1>
+            <p>Descubre herramientas de estilismo profesionales diseñadas para proteger tu cabello mientras logras resultados de salón en casa.</p>
+            <a href="#productos" className="btn-primary">Ver Colección</a>
+          </div>
+          <div className="hero-image">
+            <Image 
+              src="/hair_dryer.png" 
+              alt="Secador Profesional Premium" 
+              width={600} 
+              height={600}
+              priority
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* Products Section */}
+      <section id="productos" className="products">
+        <div className="container">
+          <h2 className="section-title">Colección Premium</h2>
+          <div className="products-grid">
+            <ProductCard 
+              name="Secador Ion-Pro X"
+              description="Secado ultra-rápido con tecnología iónica que elimina el encrespamiento y aporta brillo extremo."
+              price="189,00 €"
+              imageSrc="/hair_dryer.png"
+            />
+            <ProductCard 
+              name="Plancha Gold Ceramic"
+              description="Placas flotantes de cerámica con infusión de oro para un deslizamiento perfecto y protección térmica."
+              price="145,00 €"
+              imageSrc="/flat_iron.png"
+            />
+            <ProductCard 
+              name="Rizador Titanium Wave"
+              description="Crea ondas duraderas con tecnología de titanio que distribuye el calor de forma uniforme."
+              price="129,00 €"
+              imageSrc="/curling_iron.png"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section id="beneficios" className="features">
+        <div className="container">
+          <h2 className="section-title" style={{ fontSize: '2.5rem', marginBottom: '4rem' }}>¿Por qué elegir Lumière?</h2>
+          <div className="features-grid">
+            <div className="feature-item">
+              <div className="feature-icon">✦</div>
+              <h4>Tecnología Avanzada</h4>
+              <p>Micro-sensores que regulan la temperatura 50 veces por segundo para prevenir el daño por calor extremo.</p>
+            </div>
+            <div className="feature-item">
+              <div className="feature-icon">✧</div>
+              <h4>Resultados de Salón</h4>
+              <p>Potencia profesional y diseños ergonómicos utilizados por los mejores estilistas del mundo.</p>
+            </div>
+            <div className="feature-item">
+              <div className="feature-icon">★</div>
+              <h4>Garantía Extendida</h4>
+              <p>Confiamos tanto en nuestra calidad que ofrecemos 3 años de garantía en todas nuestras herramientas.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
   );
 }
